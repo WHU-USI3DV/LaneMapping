@@ -141,7 +141,7 @@ class ColumnProposal2(nn.Module):
 
         # First stage: Proposal generation
         # Feature map from 8 * 144 * 144 to 16 * 72 * 72
-        # Every proposal has the receiption field 5 * 5
+        # Every proposal has the receptive field 5 * 5
         # Proposal shape is: 72 * 5
         # Proposal amount is: 72 along column axis
         if self.num_prop == 72:
@@ -711,7 +711,7 @@ class ColumnProposal2(nn.Module):
         # all_ind = torch.tensor(list(range(max(0, (cls_max_indices - local_width)),
         #                                   min((prop_w - 1),
         #                                       (cls_max_indices + local_width + 1)))))  # 5 neighbours expectation
-        # select the location neighbourhood with maximumn confidence, and clculate the expectation of the location
+        # select the location neighbourhood with maximum confidence, and calculate the expectation of the location
         corr_exp = torch.zeros_like(cls_max_indices, dtype=torch.float64)
         corr_offset = torch.zeros_like(cls_max_indices, dtype=torch.float64)
         for b_id in range(b_size):

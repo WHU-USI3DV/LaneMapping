@@ -47,7 +47,7 @@ def get_endpoint_maps_per_batch(lb_initpoints, lb_endpoints, lb_initoffs=None, l
             two_maps = np.array([heatmap1, heatmap2])
             two_maps = np.max(two_maps, axis=0)
             endpoint_maps[idx_cls, :, :] = torch.tensor(two_maps)
-    # make sure the endpoint is eaqual to 1
+    # make sure the endpoint is equal to 1
     for idx_cls in range(n_cls):
         if (torch.abs(lb_endpoints[idx_cls][0] - lb_initpoints[idx_cls][0]) < EPS) and (
                 torch.abs(lb_endpoints[idx_cls][1] - lb_initpoints[idx_cls][1]) < EPS):

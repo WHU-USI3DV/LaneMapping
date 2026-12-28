@@ -93,8 +93,8 @@ def save_lane_seq_2d(lane_vertexes, lane_seq_path, with_pervertex_semantics=True
         save_seqs_json(lines_pred, lane_seq_path)
 
 '''
-@brief: load sequeeze information from .json file
-if the lane vertexes have 2 dimensions, the @praram:dim_coor=2;
+@brief: load sequence information from .json file
+if the lane vertexes have 2 dimensions, the @param:dim_coor=2;
 when the lane vertexes have 3 dimensions, the @param:dim_coor=3. 
 '''
 def load_lane_seq(seqfile_path, dim_coor=2):

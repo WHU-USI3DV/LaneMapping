@@ -419,7 +419,7 @@ def eval_metric_line_segmentor(seg_result, mask, bi_seg=True, semantics=2, buff=
     # print("seg result shape herehere", seg_result.dtype)
     
     all_TPs = 0  # The total number of the segmented true positives, corresponding to the all segmented pts
-    all_DGs = 0  # The total number of the segmented ture positives, cooresponding to the all ground truth pts
+    all_DGs = 0  # The total number of the segmented true positives, corresponding to all the ground truth pts
     all_seg_pts = 0
     all_gt_pts = 0
     graph_acc = 0.
@@ -485,7 +485,7 @@ def eval_metric_endp_detector(endp_pred, endp_gt, r_thre=10):
     graph_points = tuple2list(np.where(endp_pred >0.99))
 
     all_TPs = 0  # The total number of the segmented true positives, corresponding to the all segmented pts
-    all_DGs = 0  # The total number of the segmented ture positives, cooresponding to the all ground truth pts
+    all_DGs = 0  # The total number of the segmented true positives, corresponding to all the ground truth pts
     all_seg_pts = 0
     all_gt_pts = 0
     graph_acc = 0.

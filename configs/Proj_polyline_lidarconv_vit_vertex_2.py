@@ -2,7 +2,7 @@
 * Thanks: Donghee Paek & Kevin Tirta Wijaya, AVELab, KAIST
 * e-mail: donghee.paek@kaist.ac.kr, kevin.tirta@kaist.ac.kr
 * We also thank the MMDetection3D and MapTR for lidar encoder
-* modified by Xiaoxin to adapt the mobile laster scanning lane detection and reconstruction
+* modified by Xiaoxin to adapt the mobile laser scanning lane detection and reconstruction
 '''
 import os
 
@@ -26,7 +26,7 @@ net = dict(
 )
 
 lidar_point_cloud_range = [-15., -25., -2., 15., 25., 2.]
-grid_size = [576, 576, 10]  # cooresponding to : x, y ,z
+grid_size = [576, 576, 10]  # corresponding to : x, y ,z
 pcencoder = dict(
     type='LidarEncoder',  # 若encoder是点云，则真值也需要从点云坐标系开始处理
     Xn=144,

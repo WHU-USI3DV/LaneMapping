@@ -12,7 +12,7 @@ from baseline.models.registry import HEADS
 class PixelSeg(nn.Module):
     
     def __init__(self,
-                semantic_num=2,  # exlcude background
+                semantic_num=2,  # exclude background
                 num_classes=7,
                 cfg=None):
         super(PixelSeg, self).__init__()

@@ -148,7 +148,7 @@ class LaserLaneProposalEgo(Dataset):
                                                                 init_pts=sample['initp'], terminal_pts=sample['endp'],
                                                                 is_ret_list=False)
 
-        # 1. caluculate the minimumn mean distance from the each proposal to the gt, keep this distance and GT id
+        # 1. calculate the minimum mean distance from each proposal to the gt, keep this distance and GT id
         # distance size: (b, n_proposal)
         # GT id: (b, n_proposal)
         proposal_size = self.cfg.heads.num_prop  # 72
@@ -168,7 +168,7 @@ class LaserLaneProposalEgo(Dataset):
         prop_cls = prop_cls.permute(0, 2, 1)  # [72, 144, 9]
         invalid_cls_loc = torch.where(prop_cls < 0)
         dist_prop_line -= prop_cls
-        dist_prop_line[invalid_cls_loc] = 0.  # distance from invalid vertexes is set as 0. For conenience to calculating the mean invalid distance
+        dist_prop_line[invalid_cls_loc] = 0.  # distance from invalid vertexes is set as 0. For convenience in calculating the mean invalid distance
         dist_prop_line_valid[invalid_cls_loc] = 0  # other vertexes (1) are valid, contribute nothing to mean distance
 
         dist_prop_line = torch.abs(dist_prop_line)

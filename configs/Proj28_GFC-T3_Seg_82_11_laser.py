@@ -2,7 +2,7 @@
 * Copyright (c) AVELab, KAIST. All rights reserved.
 * author: Donghee Paek & Kevin Tirta Wijaya, AVELab, KAIST
 * e-mail: donghee.paek@kaist.ac.kr, kevin.tirta@kaist.ac.kr
-* modified by Xiaoxin to adapt the mobile laster scanning lane detection and reconstruction
+* modified by Xiaoxin to adapt the mobile laser scanning lane detection and reconstruction
 '''
 import os
 seed = 2021

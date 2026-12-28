@@ -22,7 +22,7 @@ def Hausdorf_distance(line1, line2):
 def lines_align(line1, line2):
     '''
     Param_in: line-1: column values for line1
-    param_in: line-2: column calues for line2
+    param_in: line-2: column values for line2
     
     return: line-1 , line-2 (line-1 is always at the left of line-2)
     '''
@@ -79,7 +79,7 @@ def polyline_NMS2(arr_cls_vertex, semantic_map):
             # arr_cls_vertex[active_id, :] = -1.
             active_id += 1
             continue
-        for idx_l in range(active_id + 1, num_lane):  # check the Hausdorf distance between lines
+        for idx_l in range(active_id + 1, num_lane):  # check the Hausdorff distance between lines
             if len(np.where(arr_cls_vertex[idx_l, :] > 0)[0]) < 2:
                 continue
             else:
@@ -148,7 +148,7 @@ def polyline_NMS2(arr_cls_vertex, semantic_map):
             active_id += 1
             continue
 
-        for idx_l in range(active_id + 1, num_lane):  # check the Hausdorf distance between lines
+        for idx_l in range(active_id + 1, num_lane):  # check the Hausdorff distance between lines
             idx_v_num = len(np.where(arr_cls_vertex[idx_l, :] > 0)[0])
             if idx_v_num < 2:
                 arr_cls_vertex[idx_l, :] = -1.
@@ -422,7 +422,7 @@ def polyline_uniform_semantics(ply_vertexes, endp_map, r_buff=12):
             last_v_semantic = ply_vertexes[line_id, polyline_v_id[0], 1]
             for v_id in polyline_v_id[1:]:
                 if last_v_semantic != ply_vertexes[line_id, v_id, 1]:
-                    # ckeck the endpoint
+                    # check the endpoint
                     current_v = [8*v_id + 3, ply_vertexes[line_id, v_id, 0]]
                     n_dist, n_idx = knearest_endp.kneighbors([current_v], n_neighbors=1)
                     post_idx = min(v_id + 10, polyline_v_id[-1], n_v)

@@ -146,9 +146,9 @@ WHU-LaserLane
 
 ## 🚅 Pretrained model and WHU-LaserLane Dataset
 
-You can download the pre-trained model from[BaiduDisk](https://pan.baidu.com/s/1F5iAXs6HzHxWmJ4dwGBEmw?pwd=y2z9) or [GoogleDrive](https://drive.google.com/file/d/13QCwtbl45nyOOWTN8AyUgc_9z66Dyz0c/view?usp=sharing), and put it in folder `logs/` and unzip it.
+You can download the pre-trained model from [BaiduDisk](https://pan.baidu.com/s/1F5iAXs6HzHxWmJ4dwGBEmw?pwd=y2z9) or [GoogleDrive](https://drive.google.com/file/d/13QCwtbl45nyOOWTN8AyUgc_9z66Dyz0c/view?usp=sharing), and put it in folder `logs/` and unzip it.
 
-You can download only the generated BEV images and corresponding annotations of WHU-LaserLane dataset from[BaiduDisk](https://pan.baidu.com/s/1Y77UA2LBc3u8wfCEN6WWhA?pwd=cmru) or [GoogleDrive](https://drive.google.com/file/d/16YDb_cwFr5iLkLzQSnuhkULjJ4JfjNIJ/view?usp=sharing), and put it in folder `./data/` and unzip it.
+You can download only the generated BEV images and corresponding annotations of WHU-LaserLane dataset from [BaiduDisk](https://pan.baidu.com/s/1Y77UA2LBc3u8wfCEN6WWhA?pwd=cmru) or [GoogleDrive](https://drive.google.com/file/d/16YDb_cwFr5iLkLzQSnuhkULjJ4JfjNIJ/view?usp=sharing), and put it in folder `./data/` and unzip it.
 
 Or the whole WHU-LaserLane dataset from [BaiduDisk](https://pan.baidu.com/s/1Y77UA2LBc3u8wfCEN6WWhA?pwd=cmru).
 
@@ -211,4 +211,4 @@ We sincerely thank the excellent projects:
 
 - [KLane](https://github.com/kaist-avelab/K-Lane.git) for base code framework;
 - [MapTR](https://github.com/hustvl/MapTR) for lidar encoder;
-- [FreeReg](https://github.com/WHU-USI3DV/FreeReg)  and [SparseDC](https://github.com/WHU-USI3DV/SparseDC)for readme template.
+- [FreeReg](https://github.com/WHU-USI3DV/FreeReg)  and [SparseDC](https://github.com/WHU-USI3DV/SparseDC) for readme template.

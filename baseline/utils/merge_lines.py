@@ -32,7 +32,7 @@ def calculate_neatest_dist_id(pt, seq, proj=False):
 
 
 # brief:
-# seq_query is the base sequence, seq_key is the sequence to be ckecked.
+# seq_query is the base sequence, seq_key is the sequence to be checked.
 def calculate_average_distance_in_overlap_area(seq_query, seq_key):
     num_ver, _ = seq_key.shape
     aver_dist = 0.

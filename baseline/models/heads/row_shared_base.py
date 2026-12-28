@@ -222,7 +222,7 @@ class RowSharNotReducRef_Base(nn.Module):
 
         # First stage: Proposal generation
         # Feature map from 8 * 144 * 144 to 16 * 72 * 72
-        # Every proposal has the receiption field 5 * 5
+        # Every proposal has the receptive field 5 * 5
         # Proposal shape is: 72 * 5
         # Proposal amount is: 72 along column axis
         self.generate_line_proposal = nn.Sequential(
@@ -289,7 +289,7 @@ class RowSharNotReducRef_Base(nn.Module):
             Rearrange('b h c -> b c h')
         )
 
-        # Followed up with the row self attention to consruct the relationship among rows in a proposal RoI
+        # Followed up with the row self attention to construct the relationship among rows in a proposal RoI
         self.row_emb_dropout = None
         if row_tr_emb_dropout != 0.:
             self.row_emb_dropout = nn.Dropout(row_tr_emb_dropout)
@@ -435,7 +435,7 @@ class RowSharNotReducRef_Base(nn.Module):
 
         # First stage: Proposal generation
         # Feature map from 144 * 144 to 72 * 72
-        # Every proposal has the receiption field 5 * 5
+        # Every proposal has the receptive field 5 * 5
         # Proposal shape is: 72 * 5
         # Proposal amount is: 72 along column axis
         feat_down = self.generate_line_proposal(row_feat) # 4 * 8 * 72 * 72
@@ -597,7 +597,7 @@ class RowSharNotReducRef_Base(nn.Module):
         ### 1st Stage ###
         with_mooth_mask = False
 
-        # 1. caluculate the minimumn mean distance from the each proposal to the gt, keep this distance and GT id
+        # 1. calculate the minimum mean distance from each proposal to the gt, keep this distance and GT id
         # distance size: (b, n_proposal)
         # GT id: (b, n_proposal)
         b_size, proposal_size, _ = out['proposal_conf'].shape #(4, 72, 2)
@@ -618,7 +618,7 @@ class RowSharNotReducRef_Base(nn.Module):
 
         invalid_cls_loc = torch.where(prop_cls < 0)
         dist_prop_line -= prop_cls
-        dist_prop_line[invalid_cls_loc] = 0.         # distance from invalid vertexes is set as 0. For conenience to calculating the mean invalid distance
+        dist_prop_line[invalid_cls_loc] = 0.         # distance from invalid vertexes is set as 0. For convenience in calculating the mean invalid distance
         dist_prop_line_valid[invalid_cls_loc] = 0   # other vertexes (1) are valid, contribute nothing to mean distance
 
 
@@ -912,7 +912,7 @@ class RowSharNotReducRef_Base(nn.Module):
         # all_ind = torch.tensor(list(range(max(0, (cls_max_indices - local_width)),
         #                                   min((prop_w - 1),
         #                                       (cls_max_indices + local_width + 1)))))  # 5 neighbours expectation
-        # select the location neighbourhood with maximumn confidence, and clculate the expectation of the location
+        # select the location neighbourhood with maximum confidence, and calculate the expectation of the location
         corr_exp = torch.zeros_like(cls_max_indices, dtype=torch.float64)
         corr_offset = torch.zeros_like(cls_max_indices, dtype=torch.float64)
         for b_id in range(b_size):
@@ -1284,7 +1284,7 @@ class RowSharNotReducRef_Base(nn.Module):
                 two_maps = np.array([heatmap1, heatmap2])
                 two_maps = np.max(two_maps, axis=0)
                 endpoint_maps[idx_cls, :, :] = torch.tensor(two_maps)
-        # make sure the endpoint is eaqual to 1
+        # make sure the endpoint is equal to 1
         for idx_cls in range(n_cls):
             if (torch.abs(lb_endpoints[idx_cls][0] - lb_initpoints[idx_cls][0]) < EPS) and (
                     torch.abs(lb_endpoints[idx_cls][1] - lb_initpoints[idx_cls][1]) < EPS):
@@ -1749,7 +1749,7 @@ class RowSharNotReducRef_Base(nn.Module):
             if len(np.where(arr_cls_vertex[active_id, :] > 0)[0]) < 2:
                 active_id += 1
                 continue
-            for idx_l in range(active_id+1, num_lane): # check the Hausdorf distance between lines
+            for idx_l in range(active_id+1, num_lane): # check the Hausdorff distance between lines
                 if len(np.where(arr_cls_vertex[idx_l, :] > 0)[0]) < 2:
                     continue
                 else:

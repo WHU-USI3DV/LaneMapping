@@ -110,7 +110,7 @@ class PostProjector2(nn.Module):
 
 
     '''
-    @param:display, if the display is True, then overlay the infered results to the raw images
+    @param:display, if the display is True, then overlay the inferred results to the raw images
     '''
     def infer_validate(self, preds, seg_thre=None, endp_thre=None, display=None):
         bi_seg = preds['seg']
@@ -219,7 +219,7 @@ class PostProjector2(nn.Module):
         return img_with_endps
         
     def get_pred_seg_endp_displays(self, preds, batch):
-        # overlay the infered results on the source image
+        # overlay the inferred results on the source image
         semantic_seg = preds['seg'].cpu().numpy()
         endp_pred = preds['endp'].cpu().numpy()
         

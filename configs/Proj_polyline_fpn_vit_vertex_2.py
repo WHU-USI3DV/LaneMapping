@@ -1,7 +1,7 @@
 '''
 * Thanks: Donghee Paek & Kevin Tirta Wijaya, AVELab, KAIST
 * e-mail: donghee.paek@kaist.ac.kr, kevin.tirta@kaist.ac.kr
-* modified by Xiaoxin to adapt the mobile laster scanning lane mapping
+* modified by Xiaoxin to adapt the mobile laser scanning lane mapping
 '''
 import os
 
@@ -17,7 +17,7 @@ number_orients = 11  # [0, 1, 2, ,,, 10]
 gt_downsample_ratio = 8  # GT downsample range
 flip_label = False
 use_lidar = False  # if load ego lidar points
-is_gt_avai = True  # if grounf truth is available
+is_gt_avai = True  # if ground truth is available
 
 net = dict(
     type='Detector1stage',
@@ -137,7 +137,7 @@ dataset_path = './data/LaserLane/TrainValAll'            # 'All-ordered' means w
 # dataset_path = './data/LaserLane/Test-Area-2'          # test on Area-2
 data_split_file= 'data_split-shuffle.json'
 ### Setting Here ###
-# dataset_type = 'KLane'   # for comparison, then dataset_path should be "'./data/LaserLane/All-ordered' ", lane markings sholud be arranged in order from left to right
+# dataset_type = 'KLane'   # for comparison, then dataset_path should be "'./data/LaserLane/All-ordered' ", lane markings should be arranged in order from left to right
 dataset_type = 'LaserLaneProposal'
 dataset_color_augment = False
 gt_init_vertex = os.path.join(dataset_path, 'labels', 'sparse_seq')

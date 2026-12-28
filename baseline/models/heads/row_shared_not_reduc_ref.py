@@ -502,7 +502,7 @@ class RowSharNotReducRef(nn.Module):
             cls_idx[np.where(cls_idx == number_lanes)] = 255  # LaserLane
             conf_by_cls = cls_idx.copy()
             conf_cls_idx = cls_idx.copy()
-            conf_by_cls = np.where(conf_by_cls == 255, 0, 1)  # confidence value from the vertex classificatiom
+            conf_by_cls = np.where(conf_by_cls == 255, 0, 1)  # confidence value from the vertex classification
             conf_cls_idx[np.where(conf_pred == 0)] = 255      # confidence value from the vertex existence
 
             # get predicted vertexes
